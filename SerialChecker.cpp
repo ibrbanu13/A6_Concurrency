@@ -50,5 +50,14 @@ int main() {
         return a.time < b.time;
     });
 
+    vector<vector<bool>> adj(n, vector<bool>(n, false));
+    for (size_t i = 0; i < schedule.size(); i++){
+        for (size_t j = i + 1; j < schedule.size(); j++){
+            if (schedule[i].transaction != schedule[j].transaction && schedule[i].item == schedule[j].item && (opsschedule[i].write || schedule[j].write)) {
+                adj[schedule[i].transaction][schedule[j].transaction] = true;
+            }
+        }  
+    }
+    
     return 0;
 }
