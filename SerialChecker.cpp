@@ -40,9 +40,15 @@ int main() {
         char c = toupper(trim(line.substr(comma + 1))[0]);
         operation.write = (c == 'W');
         operation.item = trim(line.substr(leftParenthesis + 1, rightParenthesis - leftParenthesis - 1));
-        
+
         schedule.push_back(operation);
     }
+
+    int n = transaction + 1;
+
+    sort(schedule.begin(), schedule.end(), [](const Operation& a, const Operation& b) {
+        return a.time < b.time;
+    });
 
     return 0;
 }
