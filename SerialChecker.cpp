@@ -58,6 +58,31 @@ int main() {
             }
         }  
     }
-    
+
+    vector<int> inDegree(n, 0);
+    for (int u = 0; u < n; u++){
+        for (int v = 0; v < n; v++) {
+            if (adj[u][v]) inDegree[v]++;
+        }
+    }
+
+    queue<int> q;
+    for (int i = 0; i < n; i++){
+        if (inDegree[i] == 0) q.push(i);
+    }
+
+    int removed = 0;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        removed++;
+
+        for (int v = 0; v < n; v++) {
+            if (adj[u][v] && --inDegree[v] == 0) q.push(v);
+        }
+    }
+
+    cout << (removed == n ? 1 : 0);
+
     return 0;
 }
